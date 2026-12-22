@@ -15,6 +15,7 @@
  */
 import { NativeModules, TurboModuleRegistry } from 'react-native';
 import type * as ViroReact from '@reactvision/react-viro';
+import { describeViroLoadFailure } from './status';
 
 // Metro and Jest both provide `require`; the app never runs on a bundler that
 // does not. It is used instead of a dynamic `import()` so the load stays
@@ -44,20 +45,6 @@ export function missingViroNativeModules(): string[] {
 }
 
 let cached: ViroModuleLoad | null = null;
-
-/** Turns whatever the import threw into one line a screen can show. */
-export function describeViroLoadFailure(error: unknown): string {
-  const message =
-    error instanceof Error
-      ? error.message
-      : typeof error === 'string'
-        ? error
-        : typeof error === 'object' && error !== null && 'message' in error
-          ? String((error as { message: unknown }).message)
-          : '';
-  const trimmed = message.trim();
-  return trimmed.length > 0 ? trimmed : 'The native react-viro module is not part of this build.';
-}
 
 /**
  * Requires ViroReact once, on demand, and remembers the outcome. A build without

@@ -6,9 +6,9 @@ import { Surface } from '../components/Surface';
 import { Text } from '../components/Text';
 import { Scan } from '../components/icons';
 import { useTheme } from '../theme';
-import { AR_UNAVAILABLE_DETAIL } from './status';
+import { AR_UNAVAILABLE_DETAIL, describeViroLoadFailure } from './status';
 import type { ARStageProps } from './types';
-import { describeViroLoadFailure, loadViroModule, type ViroModule } from './viroModule';
+import { loadViroModule, type ViroModule } from './viroModule';
 
 declare const require: (id: string) => unknown;
 

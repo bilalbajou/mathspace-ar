@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { checkARSupport } from '../ar/deviceSupport';
 import type { ARSupport } from '../ar/types';
-import { describeViroLoadFailure } from '../ar/viroModule';
+import { describeViroLoadFailure } from '../ar/status';
 
 export interface ARSupportState {
   support: ARSupport;

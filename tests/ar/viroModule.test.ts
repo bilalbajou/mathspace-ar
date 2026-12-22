@@ -10,11 +10,8 @@ jest.mock('@reactvision/react-viro', () => {
   throw mockImportFailure;
 });
 
-import {
-  describeViroLoadFailure,
-  loadViroModule,
-  resetViroModuleCache,
-} from '../../src/ar/viroModule';
+import { describeViroLoadFailure } from '../../src/ar/status';
+import { loadViroModule, resetViroModuleCache } from '../../src/ar/viroModule';
 
 describe('describeViroLoadFailure', () => {
   it('keeps the message of an Error', () => {
