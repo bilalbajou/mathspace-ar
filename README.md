@@ -47,6 +47,30 @@ npm run web        # browser preview, used for the screenshots
 AR needs a physical Android device with ARCore. The 3D viewer, the lessons and the quizzes work
 everywhere.
 
+### AR needs a development build
+
+`@reactvision/react-viro` is a native module and has no JavaScript fallback. Without the Viro
+binaries its JS finds no `NativeModules.VRTMaterialManager`, so the AR view cannot start. Expo Go
+and the web preview are exactly that case.
+
+The app therefore loads ViroReact only when a screen needs it, inside a `try`/`catch`, and checks
+the native modules before rendering anything. A build without them says so instead of crashing:
+Settings shows `Not in this build` with the reason, and the AR screen explains that AR needs a
+development build, then sends the student back to the module.
+
+To get a build that can run AR:
+
+```bash
+npx expo prebuild --platform android   # applies the @reactvision/react-viro plugin from app.json
+npm run android                        # expo run:android: compiles and installs the development build
+```
+
+The plugin entry already in `app.json` is what puts the native modules into the Android project:
+`android.xRMode: "AR"`, `provider: "none"`, `telemetry: false`. ViroReact 3.5.1 declares
+`expo >=58 <59`, `react-native >=0.88 <0.89` and `react >=19` as peer dependencies, and needs the
+New Architecture, which `app.json` already turns on with `newArchEnabled: true`. Nothing else in
+the app needs the native build.
+
 ## Architecture
 
 ```

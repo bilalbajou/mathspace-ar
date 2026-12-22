@@ -81,5 +81,6 @@ missing, the app says so on the home screen instead of failing inside the AR scr
 | `SDK location not found` | `ANDROID_HOME` unset | set it, reopen the terminal |
 | Gradle fails on JDK 21+ | wrong JDK | point `JAVA_HOME` at JDK 17 |
 | `Unable to resolve @reactvision/react-viro` | app started in Expo Go | use `npm run android` |
+| Settings says AR is `Not in this build` | Expo Go, or a build without the Viro native modules | `npx expo prebuild --platform android`, then `npm run android` |
 | AR screen is black | emulator without ARCore | use a physical device |
 | Metro cache after dependency change | stale cache | `npx expo start -c` |

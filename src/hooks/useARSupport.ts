@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { checkARSupport } from '../ar/deviceSupport';
 import type { ARSupport } from '../ar/types';
+import { describeViroLoadFailure } from '../ar/viroModule';
 
 export interface ARSupportState {
   support: ARSupport;
@@ -21,10 +22,14 @@ export function useARSupport(): ARSupportState {
           setState({ support, checking: false });
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (active) {
           setState({
-            support: { status: 'unsupported-device', detail: 'AR support could not be checked.' },
+            support: {
+              status: 'unavailable',
+              detail: 'AR support could not be checked on this build.',
+              reason: describeViroLoadFailure(error),
+            },
             checking: false,
           });
         }

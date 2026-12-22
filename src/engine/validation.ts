@@ -5,8 +5,8 @@
  * catch an `EngineError`, read its `code`, and show a sentence that matches the
  * problem. Every message names the parameter that failed.
  */
+import { nearlyEqual } from './comparison';
 import { DEGENERACY_TOLERANCE, NUMERICAL_TOLERANCE } from './constants';
-import { nearlyEqual } from './numeric';
 
 export type EngineErrorCode =
   | 'NOT_FINITE'

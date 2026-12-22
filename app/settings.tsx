@@ -10,6 +10,7 @@ import { SectionHeader } from '../src/components/SectionHeader';
 import { Tag } from '../src/components/Tag';
 import { Text } from '../src/components/Text';
 import { APP, STACK } from '../src/constants/app';
+import { AR_STATUS_LABELS } from '../src/ar/status';
 import { useARSupport } from '../src/hooks/useARSupport';
 import { resetLocalData } from '../src/services/localData';
 import { useLearnerStore } from '../src/store/learner';
@@ -64,10 +65,15 @@ export default function SettingsScreen() {
       </View>
 
       <View style={{ marginTop: theme.spacing.xl }}>
-        <SectionHeader label="Augmented reality" trailing={<Tag label={support.status} tone="neutral" />} />
+        <SectionHeader label="Augmented reality" trailing={<Tag label={AR_STATUS_LABELS[support.status]} tone="neutral" />} />
         <Text variant="body" tone="muted">
           {support.detail}
         </Text>
+        {support.reason ? (
+          <Text variant="caption" tone="faint" style={{ marginTop: theme.spacing.xs }}>
+            {support.reason}
+          </Text>
+        ) : null}
         <Text variant="caption" tone="faint" style={{ marginTop: theme.spacing.xs }}>
           {`ViroReact ${STACK.viroReact} on Expo SDK ${STACK.expo} · React Native ${STACK.reactNative}`}
         </Text>
