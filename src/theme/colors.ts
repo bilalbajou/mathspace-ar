@@ -16,12 +16,16 @@ export const palette = {
   softGrey: '#849098',
 } as const;
 
-/** Neutrals derived from the palette. Tuned in one place. */
+/** Neutrals and washes derived from the palette. Tuned in one place. */
 export const derived = {
-  hairline: '#E3E7E4',
-  hairlineStrong: '#CDD4D0',
+  hairline: '#E7EAE8',
+  hairlineStrong: '#CFD6D2',
   inkFaint: '#A9B2B6',
   terracotta: '#A0594A',
+  sandWash: '#F6EEE0',
+  sageWash: '#EDF2EE',
+  blueWash: '#E8EEF2',
+  scrim: 'rgba(48, 59, 66, 0.32)',
 } as const;
 
 export const colors = {
@@ -36,9 +40,12 @@ export const colors = {
   accent: palette.softBlue,
   accentSurface: palette.paleBlue,
   sage: palette.sageGreen,
+  sageSurface: derived.sageWash,
   sand: palette.warmSand,
+  sandSurface: derived.sandWash,
   danger: derived.terracotta,
   onInk: palette.white,
+  scrim: derived.scrim,
 } as const;
 
 export type ColorName = keyof typeof colors;

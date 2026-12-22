@@ -2,83 +2,86 @@
 
 **Mathematics, made visible.**
 
-An Android educational app that makes mathematics interactive through 3D visualisation and
-augmented reality: geometry, functions, vectors and transformations.
+An Android educational app that makes mathematics interactive through 3D visualisations and
+augmented reality. Geometry, functions, vectors and transformations, rendered from a real maths
+engine rather than from pictures.
 
-This repository holds the **foundation** (phase 01): project setup, design system, architecture,
-local persistence, the maths engine and the AR integration. The educational modules themselves
-come in the next phase.
+- Platform: Android (ARCore through ViroReact). Everywhere else the app keeps its 3D previews.
+- No backend. No account. Everything is stored on the device.
+- Expo SDK 58 · React Native 0.88 · React 19 · TypeScript strict.
 
-## Stack
+## What is in the app
 
-| Layer | Choice | Version |
+Six lessons, five quizzes, five solids, one turnable 3D viewer and one AR stage.
+
+| Screen | Route | What it does |
 | --- | --- | --- |
-| Runtime | React Native | 0.88.2 |
-| Platform SDK | Expo (SDK 58) | ~58.1.5 |
-| Language | TypeScript (strict) | ~6.0.3 |
-| Routing | Expo Router | ~58.1.2 |
-| AR | ViroReact (`@reactvision/react-viro`) + ARCore | ^3.5.1 |
-| State | Zustand | ^5.1.1 |
-| Storage | AsyncStorage | 2.2.0 |
-| Validation | Zod | ^4.6.7 |
-| Drawing | React Native SVG | 15.16.0 |
-| Animation | Reanimated | 4.7.1 |
-| Tests | Jest + jest-expo | ~58.0.18 |
+| Welcome | `/` | Brand, illustration, start (or continue as the saved student) |
+| Profile setup | `/profile-setup` | Name, level, subjects, objectives; saved locally |
+| Home | `/home` | Greeting, next lesson, modules, objectives, recent lessons, daily challenge |
+| Explore | `/explore` | Four modules with figures, difficulty and lesson counts |
+| Challenges | `/challenges` | Difficulty filter, daily challenge, challenge list, score history |
+| Profile | `/profile` | Identity, real counts, per-module progress, preferences, reset |
+| Module | `/modules/[slug]` | Description, objectives, lessons, 3D and AR entries |
+| Lesson | `/lesson/[slug]` | Step-by-step reading with figures, progress and completion |
+| Solid reference | `/geometry/[solid]` | V, E, F and the Euler check for each Platonic solid |
+| 3D viewer | `/viewer3d/[scene]` | Drag to turn any of the five solids; auto-rotation |
+| AR viewer | `/ar/[scene]` | ARCore scene on Android, an honest fallback elsewhere |
+| Quiz instructions | `/quiz/[id]/instructions` | Rules and best score before starting |
+| Quiz | `/quiz/[id]/play` | One question at a time, explanation after each answer |
+| Quiz results | `/quiz/[id]/results` | Score, question-by-question review, retry |
+| Settings | `/settings` | Reduce motion, construction guides, AR status, local data, about |
 
-No backend, no Firebase, no Unity. Everything is local-first.
+`docs/SCREENS.md` holds the full navigation map and the component inventory.
 
-### Why these exact versions
-
-ViroReact 3.5.1 declares `expo >=58 <59`, `react-native >=0.88 <0.89` and `react >=19` as peer
-dependencies, and requires the New Architecture (Fabric). Expo SDK 58 ships React Native 0.88.2 and
-React 19.3.0, so SDK 58 is the only supported pairing today. **Do not bump Expo to SDK 59 until
-ViroReact publishes a release that supports it.**
-
-## Scripts
+## Getting started
 
 ```bash
-npm install          # install dependencies
-npm run typecheck    # tsc --noEmit
-npm test             # jest
-npm run lint         # eslint (expo lint)
-npm run format       # prettier --write .
-npm run doctor       # expo-doctor
-npm start            # Metro, for a development build
-npm run android      # expo run:android (needs the Android SDK)
-npm run web          # browser preview (no AR)
+npm install
+npx tsc --noEmit
+npm test
+npm start          # then press "a" for Android
+npm run web        # browser preview, used for the screenshots
 ```
 
-## Structure
+AR needs a physical Android device with ARCore. The 3D viewer, the lessons and the quizzes work
+everywhere.
+
+## Architecture
 
 ```
-app/            Expo Router routes (home, module detail, settings, AR)
-src/ar/         AR architecture: support check, stage, Viro scenes
-src/components/ Design-system primitives (Text, Button, Surface, icons…)
-src/constants/  App metadata and the pinned stack
-src/engine/     Mathematics: vectors, matrices, polyhedra, projection, sampling
-src/features/   Product features (module catalogue and its views)
-src/hooks/      Cross-cutting hooks (AR support, reduced motion)
-src/services/   Storage: key/value backend, validated JSON, reset
-src/store/      Zustand stores, persisted and schema-validated
-src/theme/      Design tokens and the theme provider
-src/types/      Shared types
-src/utils/      Small pure helpers
-docs/           Architecture, installation, design system, guidelines
-tests/          Jest suites
+app/                    Expo Router routes (one file per screen)
+src/components/         Reusable UI: buttons, cards, states, tab bar, illustrations
+src/features/           Curriculum, progress selectors, quiz scoring, geometry, daily challenge
+src/engine/             Pure maths: vectors, matrices, polyhedra, projection, sampling
+src/store/              Zustand stores (learner profile and progress, reading preferences)
+src/services/           AsyncStorage backend, validated JSON store, reset
+src/theme/              Colour, spacing, radius and type tokens
+src/ar/                 Platform-split AR stage (Viro on Android, fallback elsewhere)
+tests/                  Jest tests for the engine, curriculum, store and selectors
 ```
+
+The maths engine has no React in it, so a figure and the numbers behind it cannot disagree: the
+counts printed on a lesson come from the same vertices the screen draws.
 
 ## Validation
 
-The four commands the brief asks for are `npm install`, `npx expo-doctor`, `npx tsc --noEmit` and
-`npm test`. Run them on your machine before trusting this tree: the environment this repository was
-prepared in could not finish `npm install` (the install was killed by the command time limit several
-times), so **none of the four has been executed here**. That is stated plainly rather than claimed
-as passing.
+Run on 22 December 2026, in a Linux container:
 
-An Android build has never been compiled for this repository: there is no Android SDK in the build
-environment. `npx expo prebuild` and a first `npm run android` on a machine with the SDK is the next
-real check, and it is also the first time ViroReact's native side is compiled.
+- `npx tsc --noEmit`: clean, TypeScript strict.
+- `npm test`: 11 suites, 64 tests passing.
+- `npx expo export --platform web`: succeeds; every route is rendered and reachable.
+- Screenshots of all 20 states captured from that web build with headless Chrome at 390×844 and
+  360×640.
+
+Not verified here, and worth knowing:
+
+- No Android build was produced. ARCore, ViroReact and the native modules are untested on device.
+- `npm install` in this container needed `--ignore-scripts`, because the ViroReact postinstall
+  downloads hundreds of megabytes of native binaries and the command was cut before it finished.
+  Install normally on your machine and run `npx expo-doctor`.
+- Nothing has been pushed: the repository is committed locally and the archive carries `.git`.
 
 ## Licence
 
-None yet. Add one before making the repository public if you want others to reuse the code.
+No licence has been chosen yet. Pick one before making the repository public.

@@ -85,3 +85,22 @@ expose it from a module. Nothing else changes.
 * No backend, no accounts, no analytics. ViroReact telemetry is switched off in `app.json`.
 * No dark theme: one light identity, tokens centralised so a second one is a theme file, not a
   rewrite.
+
+
+## Phase 2 layout
+
+```
+app/(tabs)/          home, explore, challenges, profile behind a custom tab bar
+app/lesson/[slug]    lesson reader
+app/geometry/[solid] solid reference
+app/viewer3d/[scene] drag-to-turn 3D viewer
+app/quiz/[id]/       instructions, play, results
+src/features/curriculum/   lessons, quizzes, challenges, Zod types
+src/features/progress/     selectors over the local store
+src/features/quiz/         scoring and answer encoding
+src/features/challenges/   the calendar-based daily challenge
+src/features/geometry/     solid facts and the Euler check
+```
+
+Content is validated by Zod when it is imported, so a broken lesson or a quiz answer pointing at a
+missing option fails in `npm test` rather than on a student's screen.

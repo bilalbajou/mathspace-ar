@@ -2,6 +2,10 @@ import { z } from 'zod';
 
 export const MODULE_SLUGS = ['geometry', 'functions', 'vectors', 'transformations'] as const;
 
+export type ModuleSlug = (typeof MODULE_SLUGS)[number];
+
+export const DIFFICULTY_VALUES = ['beginner', 'intermediate', 'advanced'] as const;
+
 export const learningModuleSchema = z.object({
   slug: z.enum(MODULE_SLUGS),
   index: z.number().int().positive(),
@@ -10,6 +14,7 @@ export const learningModuleSchema = z.object({
   description: z.string().min(1),
   objectives: z.array(z.string().min(1)).min(1),
   visual: z.enum(['polyhedron', 'curve', 'vectors', 'transform']),
+  difficulty: z.enum(DIFFICULTY_VALUES),
   arReady: z.boolean(),
 });
 
@@ -33,6 +38,7 @@ const CATALOGUE: LearningModule[] = [
       'Check Euler’s relation V − E + F = 2',
     ],
     visual: 'polyhedron',
+    difficulty: 'beginner',
     arReady: true,
   },
   {
@@ -48,6 +54,7 @@ const CATALOGUE: LearningModule[] = [
       'Compare two functions in the same space',
     ],
     visual: 'curve',
+    difficulty: 'intermediate',
     arReady: false,
   },
   {
@@ -63,6 +70,7 @@ const CATALOGUE: LearningModule[] = [
       'Read a scalar product as a change of length',
     ],
     visual: 'vectors',
+    difficulty: 'beginner',
     arReady: false,
   },
   {
@@ -78,6 +86,7 @@ const CATALOGUE: LearningModule[] = [
       'Predict a coordinate after a scaling',
     ],
     visual: 'transform',
+    difficulty: 'advanced',
     arReady: false,
   },
 ];

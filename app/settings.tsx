@@ -1,17 +1,18 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Alert, Switch, View } from 'react-native';
-import { Button } from '../src/components/Button';
+import { useState } from 'react';
+import { Switch, View } from 'react-native';
+import { ConfirmDialog } from '../src/components/ConfirmDialog';
 import { Hairline } from '../src/components/Hairline';
-import { IconButton } from '../src/components/IconButton';
-import { Screen } from '../src/components/Screen';
+import { ScreenContainer } from '../src/components/ScreenContainer';
+import { ScreenHeader } from '../src/components/ScreenHeader';
 import { SectionHeader } from '../src/components/SectionHeader';
 import { Tag } from '../src/components/Tag';
 import { Text } from '../src/components/Text';
-import { ArrowLeftIcon } from '../src/components/icons';
 import { APP, STACK } from '../src/constants/app';
 import { useARSupport } from '../src/hooks/useARSupport';
 import { resetLocalData } from '../src/services/localData';
+import { useLearnerStore } from '../src/store/learner';
 import { usePreferencesStore } from '../src/store/preferences';
 import { useTheme } from '../src/theme';
 
@@ -24,41 +25,24 @@ export default function SettingsScreen() {
   const showGuides = usePreferencesStore((state) => state.showGuides);
   const setShowGuides = usePreferencesStore((state) => state.setShowGuides);
   const resetPreferences = usePreferencesStore((state) => state.resetPreferences);
+  const resetProgress = useLearnerStore((state) => state.resetProgress);
+  const [confirming, setConfirming] = useState(false);
 
-  const confirmReset = () => {
-    Alert.alert('Reset local data?', 'Preferences and progress stored on this phone are removed.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Reset',
-        style: 'destructive',
-        onPress: () => {
-          resetLocalData()
-            .catch(() => undefined)
-            .finally(() => resetPreferences());
-        },
-      },
-    ]);
+  const resetEverything = () => {
+    resetLocalData()
+      .catch(() => undefined)
+      .finally(() => {
+        resetPreferences();
+        resetProgress();
+        setConfirming(false);
+      });
   };
 
   return (
-    <Screen>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.spacing.xs,
-          paddingTop: theme.spacing.xs,
-        }}
-      >
-        <IconButton accessibilityLabel="Close settings" onPress={() => router.back()}>
-          <ArrowLeftIcon />
-        </IconButton>
-        <Text variant="label" tone="muted">
-          Settings
-        </Text>
-      </View>
+    <ScreenContainer>
+      <ScreenHeader label="Settings" onBack={() => router.back()} backLabel="Close settings" />
 
-      <Text variant="title" style={{ marginTop: theme.spacing.lg }}>
+      <Text variant="title" style={{ marginTop: theme.spacing.sm }}>
         Reading comfort
       </Text>
 
@@ -80,7 +64,7 @@ export default function SettingsScreen() {
       </View>
 
       <View style={{ marginTop: theme.spacing.xl }}>
-        <SectionHeader label="AR" trailing={<Tag label={support.status} tone="neutral" />} />
+        <SectionHeader label="Augmented reality" trailing={<Tag label={support.status} tone="neutral" />} />
         <Text variant="body" tone="muted">
           {support.detail}
         </Text>
@@ -92,23 +76,40 @@ export default function SettingsScreen() {
       <View style={{ marginTop: theme.spacing.xl }}>
         <SectionHeader label="Local data" />
         <Text variant="body" tone="muted">
-          Everything stays on this phone: no account, no server, no analytics.
+          Everything stays on this phone: no account, no server, no analytics. Resetting removes
+          your profile, progress and settings.
         </Text>
-        <Button
-          label="Reset local data"
-          variant="secondary"
-          onPress={confirmReset}
+        <Text
+          variant="caption"
+          tone="danger"
+          accessibilityRole="button"
+          onPress={() => setConfirming(true)}
           style={{ marginTop: theme.spacing.md }}
-        />
+        >
+          Reset local data
+        </Text>
       </View>
 
-      <View style={{ marginTop: theme.spacing.xl }}>
+      <View style={{ marginTop: theme.spacing.xl, marginBottom: theme.spacing.lg }}>
+        <SectionHeader label="About" />
         <Hairline />
-        <Text variant="caption" tone="faint" style={{ marginTop: theme.spacing.md }}>
-          {`${APP.name} ${APP.version} · Expo ${Constants.expoConfig?.sdkVersion ?? STACK.expo}`}
-        </Text>
+        <AboutRow label="Version" value={`${APP.version} · Expo ${Constants.expoConfig?.sdkVersion ?? STACK.expo}`} />
+        <Hairline />
+        <AboutRow label="Repository" value="github.com/bilalbajou/mathspace-ar" />
+        <Hairline />
+        <AboutRow label="Platform" value={APP.platform} />
+        <Hairline />
       </View>
-    </Screen>
+
+      <ConfirmDialog
+        visible={confirming}
+        title="Reset local data?"
+        message="Profile, progress and reading settings are removed from this phone. This cannot be undone."
+        confirmLabel="Reset everything"
+        onConfirm={resetEverything}
+        onCancel={() => setConfirming(false)}
+      />
+    </ScreenContainer>
   );
 }
 
@@ -139,6 +140,28 @@ function SettingRow({
         trackColor={{ false: theme.colors.borderStrong, true: theme.colors.sage }}
         thumbColor={theme.colors.surface}
       />
+    </View>
+  );
+}
+
+function AboutRow({ label, value }: { label: string; value: string }) {
+  const theme = useTheme();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        gap: theme.spacing.md,
+        paddingVertical: theme.spacing.sm,
+      }}
+    >
+      <Text variant="caption" tone="muted">
+        {label}
+      </Text>
+      <Text variant="caption" align="right" style={{ flex: 1 }}>
+        {value}
+      </Text>
     </View>
   );
 }

@@ -1,7 +1,7 @@
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { useTheme, type TextVariant } from '../theme';
 
-export type TextTone = 'default' | 'muted' | 'faint' | 'accent' | 'onInk' | 'danger';
+export type TextTone = 'default' | 'muted' | 'faint' | 'accent' | 'sage' | 'sand' | 'onInk' | 'danger';
 
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
@@ -14,6 +14,8 @@ const toneColor = {
   muted: 'inkMuted',
   faint: 'inkFaint',
   accent: 'accent',
+  sage: 'sage',
+  sand: 'sand',
   onInk: 'onInk',
   danger: 'danger',
 } as const;

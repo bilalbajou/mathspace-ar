@@ -53,3 +53,21 @@ a 4-point corner, not pills. One hairline border (`StyleSheet.hairlineWidth`) in
 * "Reduce motion" (app setting) and the system `AccessibilityInfo` setting both turn animation down.
 * Contrast: charcoal on warm white ≈ 11:1; soft grey on warm white ≈ 3.6:1, so grey is never used for
   the only copy that matters.
+
+
+## Phase 2 additions
+
+- Borders: `#E7EAE8` (the brief's value), with `#CFD6D2` for a stronger rule.
+- Washes derived from the palette: `sandSurface #F6EEE0` for the daily challenge only,
+  `sageSurface #EDF2EE` for completion, `accentSurface` (pale blue) for quiet panels.
+- `danger` is a muted terracotta, `#A0594A`; it is used for wrong answers and reset actions only.
+- No shadows anywhere. Depth is a hairline and a wash.
+- Radii stay at 2 and 4 points; the pill radius is reserved for the icon buttons.
+- Icons come from Lucide at a 1.5 stroke, imported through `src/components/icons.tsx`, so the set
+  can be swapped in one place.
+- Illustrations are drawn by `MathematicalIllustration` from the maths engine: polyhedron, curve,
+  vectors, transform, grid. Proportions are relative to the box, so the same figure works at 62
+  points in a list row and at 220 points on the welcome screen.
+- Motion: one slow turn on the hero figure and the 3D viewer, both stepped through
+  `requestAnimationFrame` and both switched off by the reduce-motion preference or the system
+  setting.

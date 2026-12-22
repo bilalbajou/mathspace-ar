@@ -35,9 +35,17 @@ export default function RootLayout() {
             }}
           >
             <Stack.Screen name="index" />
+            <Stack.Screen name="profile-setup" />
+            <Stack.Screen name="(tabs)" />
             <Stack.Screen name="modules/[slug]" />
-            <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="lesson/[slug]" />
+            <Stack.Screen name="geometry/[solid]" />
+            <Stack.Screen name="viewer3d/[scene]" />
+            <Stack.Screen name="quiz/[id]/instructions" />
+            <Stack.Screen name="quiz/[id]/play" />
+            <Stack.Screen name="quiz/[id]/results" />
             <Stack.Screen name="ar/[scene]" options={{ animation: 'fade' }} />
+            <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
           </Stack>
         </ThemeProvider>
       </SafeAreaProvider>

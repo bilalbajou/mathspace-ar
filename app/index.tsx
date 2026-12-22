@@ -1,109 +1,73 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
-import { Hairline } from '../src/components/Hairline';
-import { IconButton } from '../src/components/IconButton';
-import { Screen } from '../src/components/Screen';
-import { SectionHeader } from '../src/components/SectionHeader';
-import { Tag } from '../src/components/Tag';
+import { Pressable, View } from 'react-native';
+import { MathematicalIllustration } from '../src/components/MathematicalIllustration';
+import { PrimaryButton } from '../src/components/PrimaryButton';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 import { Text } from '../src/components/Text';
-import { SettingsIcon } from '../src/components/icons';
 import { APP } from '../src/constants/app';
-import { FigurePanel } from '../src/features/catalog/FigurePanel';
-import { ModuleRow } from '../src/features/catalog/ModuleRow';
-import { MODULES } from '../src/features/catalog/modules';
-import { useARSupport } from '../src/hooks/useARSupport';
-import { usePreferencesStore } from '../src/store/preferences';
+import { useLearnerStore } from '../src/store/learner';
 import { useTheme } from '../src/theme';
-import { padIndex } from '../src/utils/format';
 
-export default function HomeScreen() {
+export default function WelcomeScreen() {
   const router = useRouter();
   const theme = useTheme();
-  const { support } = useARSupport();
-  const showGuides = usePreferencesStore((state) => state.showGuides);
+  const profile = useLearnerStore((state) => state.profile);
+
+  const start = () => {
+    router.push(profile ? '/home' : '/profile-setup');
+  };
 
   return (
-    <Screen>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          paddingTop: theme.spacing.xs,
-        }}
-      >
-        <Text variant="label" tone="muted">
-          {APP.name}
-        </Text>
-        <IconButton accessibilityLabel="Settings" onPress={() => router.push('/settings')}>
-          <SettingsIcon />
-        </IconButton>
-      </View>
-
-      <View style={{ marginTop: theme.spacing.xl }}>
-        <Text variant="display">
-          Mathematics,{'\n'}made visible.
-        </Text>
-        <Text
-          variant="body"
-          tone="muted"
-          style={{ marginTop: theme.spacing.md, maxWidth: 350 }}
-        >
-          Geometry, functions, vectors and transformations you can walk around. Built for Android, in
-          3D and in augmented reality.
-        </Text>
-      </View>
-
-      <FigurePanel showGuides={showGuides} style={{ marginTop: theme.spacing.xl }} />
-
-      <View style={{ marginTop: theme.spacing.xl }}>
-        <SectionHeader
-          label="Modules"
-          trailing={
-            <Text variant="caption" tone="faint">
-              {padIndex(MODULES.length)}
-            </Text>
-          }
-        />
-        {MODULES.map((module, index) => (
-          <View key={module.slug}>
-            {index > 0 ? <Hairline /> : null}
-            <ModuleRow
-              module={module}
-              onPress={() =>
-                router.push({ pathname: '/modules/[slug]', params: { slug: module.slug } })
-              }
-            />
-          </View>
-        ))}
-      </View>
-
-      <View style={{ marginTop: theme.spacing.xl }}>
-        <Hairline />
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: theme.spacing.md,
-            paddingVertical: theme.spacing.md,
-          }}
-        >
-          <View style={{ flex: 1 }}>
-            <Text variant="bodyStrong">AR runtime</Text>
-            <Text variant="caption" tone="muted" style={{ marginTop: 2 }}>
-              {support.detail}
-            </Text>
-          </View>
-          <Tag
-            label={support.status === 'supported' ? 'Ready' : '3D only'}
-            tone={support.status === 'supported' ? 'sage' : 'neutral'}
-          />
+    <ScreenContainer scroll={false}>
+      <View style={{ flex: 1, paddingTop: theme.spacing.xs }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text variant="label" tone="muted">
+            {APP.name}
+          </Text>
+          <Text variant="caption" tone="faint">
+            {APP.version}
+          </Text>
         </View>
-        <Hairline />
-        <Text variant="caption" tone="faint" style={{ marginTop: theme.spacing.md }}>
-          {`${APP.tagline} · Foundation build ${APP.version}`}
-        </Text>
+
+        <View style={{ flex: 1, justifyContent: 'center', marginTop: -theme.spacing.lg }}>
+          <MathematicalIllustration variant="polyhedron" height={220} spin showGuides={false} />
+          <Text variant="display" style={{ marginTop: theme.spacing.lg }}>
+            Mathematics,{'\n'}made visible.
+          </Text>
+          <Text
+            variant="body"
+            tone="muted"
+            style={{ marginTop: theme.spacing.md, maxWidth: 340 }}
+          >
+            Geometry, functions, vectors and transformations you can turn, measure and stand
+            inside. Built for Android, in 3D and in augmented reality.
+          </Text>
+        </View>
+
+        <View style={{ paddingBottom: theme.spacing.md, gap: theme.spacing.md }}>
+          <PrimaryButton
+            label={profile ? `Continue as ${profile.displayName}` : 'Start learning'}
+            onPress={start}
+            accessibilityHint="Opens your dashboard, or asks for your name first"
+          />
+          {profile ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Edit your profile"
+              onPress={() => router.push('/profile-setup')}
+              style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+            >
+              <Text variant="caption" tone="faint" align="center">
+                Edit your profile
+              </Text>
+            </Pressable>
+          ) : (
+            <Text variant="caption" tone="faint" align="center">
+              No account, no server. Your name and progress stay on this phone.
+            </Text>
+          )}
+        </View>
       </View>
-    </Screen>
+    </ScreenContainer>
   );
 }
