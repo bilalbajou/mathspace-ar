@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "MathSpace AR",
+    "slug": "mathspace-ar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "mathspacear",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F9F7",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bilalbajou.mathspacear"
+    },
+    "android": {
+      "package": "com.bilalbajou.mathspacear",
+      "adaptiveIcon": {
+        "backgroundColor": "#F8F9F7",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#F8F9F7"
+        }
+      ],
+      [
+        "@reactvision/react-viro",
+        {
+          "android": {
+            "xRMode": "AR"
+          },
+          "provider": "none",
+          "telemetry": false,
+          "ios": {
+            "cameraUsagePermission": "MathSpace AR uses the camera to place mathematical objects in your room.",
+            "microphoneUsagePermission": "MathSpace AR does not record audio; the AR session may request the microphone.",
+            "photosPermission": "MathSpace AR reads photos only if you choose to save an AR snapshot.",
+            "savePhotosPermission": "MathSpace AR saves AR snapshots to your photo library when you ask it to."
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
