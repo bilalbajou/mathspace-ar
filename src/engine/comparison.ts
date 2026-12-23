@@ -14,7 +14,11 @@ import { NUMERICAL_TOLERANCE } from './constants';
  *
  * `nearlyEqual(0.1 + 0.2, 0.3)` is true: the gap is 5.5e-17, far below 1e-9.
  */
-export function nearlyEqual(a: number, b: number, tolerance: number = NUMERICAL_TOLERANCE): boolean {
+export function nearlyEqual(
+  a: number,
+  b: number,
+  tolerance: number = NUMERICAL_TOLERANCE,
+): boolean {
   if (a === b) {
     return true;
   }

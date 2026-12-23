@@ -11,7 +11,11 @@ jest.mock('@reactvision/react-viro', () => ({
 import { NativeModules } from 'react-native';
 import { checkARSupport } from '../../src/ar/deviceSupport.android';
 import { AR_UNAVAILABLE_DETAIL } from '../../src/ar/status';
-import { loadViroModule, missingViroNativeModules, resetViroModuleCache } from '../../src/ar/viroModule';
+import {
+  loadViroModule,
+  missingViroNativeModules,
+  resetViroModuleCache,
+} from '../../src/ar/viroModule';
 
 const nativeModules = NativeModules as unknown as Record<string, unknown>;
 

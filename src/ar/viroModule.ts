@@ -25,8 +25,7 @@ declare const require: (id: string) => unknown;
 export type ViroModule = typeof ViroReact;
 
 export type ViroModuleLoad =
-  | { status: 'ready'; module: ViroModule }
-  | { status: 'unavailable'; reason: string };
+  { status: 'ready'; module: ViroModule } | { status: 'unavailable'; reason: string };
 
 /** The native modules the AR stage and its materials cannot work without. */
 const REQUIRED_NATIVE_MODULES = ['VRTMaterialManager', 'VRTARSceneNavigator'] as const;
@@ -61,7 +60,10 @@ export function loadViroModule(): ViroModuleLoad {
     cached =
       missing.length === 0
         ? { status: 'ready', module }
-        : { status: 'unavailable', reason: `${missing.join(', ')} is not registered in this build.` };
+        : {
+            status: 'unavailable',
+            reason: `${missing.join(', ')} is not registered in this build.`,
+          };
   } catch (error) {
     cached = { status: 'unavailable', reason: describeViroLoadFailure(error) };
   }

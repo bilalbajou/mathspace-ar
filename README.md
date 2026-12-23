@@ -90,21 +90,24 @@ counts printed on a lesson come from the same vertices the screen draws.
 
 ## Validation
 
-Run on 22 December 2026, in a Linux container:
+Run on 22 and 23 December 2026, in a Linux container:
 
 - `npx tsc --noEmit`: clean, TypeScript strict.
-- `npm test`: 11 suites, 64 tests passing.
+- `npm test`: 21 suites, 187 tests passing (170 before the AR and engine fixes, 17 added for the
+  lazy Viro loader, the AR support answers and the comparison helpers).
 - `npx expo export --platform web`: succeeds; every route is rendered and reachable.
-- Screenshots of all 20 states captured from that web build with headless Chrome at 390×844 and
-  360×640.
+- `npx expo export --platform android --no-bytecode`: succeeds; one 6.4 MB bundle.
+- The engine's import graph has no cycle: the same walk reports exactly one cycle
+  (`numeric -> validation -> numeric`) on the commit before the fix and none after it.
 
 Not verified here, and worth knowing:
 
-- No Android build was produced. ARCore, ViroReact and the native modules are untested on device.
-- `npm install` in this container needed `--ignore-scripts`, because the ViroReact postinstall
-  downloads hundreds of megabytes of native binaries and the command was cut before it finished.
-  Install normally on your machine and run `npx expo-doctor`.
-- Nothing has been pushed: the repository is committed locally and the archive carries `.git`.
+- No Android build was produced and nothing ran on a device. ARCore, ViroReact and the native
+  modules are untested on hardware; the "AR needs a development build" path is covered by tests,
+  not by a phone.
+- `npm install` in this container was slow enough to need `--ignore-scripts` and a long timeout.
+  The published ViroReact tarball carries no `postinstall` script; its `prepare` script only runs
+  when the package is installed from git. Run `npx expo-doctor` on your machine after installing.
 
 ## Licence
 
